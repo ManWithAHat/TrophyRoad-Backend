@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const fs=require\\('fs'\\); fs.writeFileSync\\('package.json', JSON.stringify\\({name:'trophyroad-backend',version:'1.0.0',type:'module',description:'TrophyRoad Backend API',main:'src/server.js',scripts:{start:'node src/server.js',dev:'node --watch src/server.js'},engines:{node:'>=18.0.0'}}, null, 2\\)\\)\")",
+      "Bash(npm install *)",
+      "Bash(nvm list *)",
+      "Read(//usr/local/**)",
+      "Read(//usr/**)",
+      "Read(//c/Users/amazi/.nvm/versions/**)",
+      "PowerShell(node --version)",
+      "PowerShell(Get-Command node)",
+      "Bash(cd \"c:\\\\Users\\\\amazi\\\\OneDrive\\\\Documents\\\\TrophyRoad-Backend\" && mkdir -p src/routes src/controllers src/middleware src/utils src/config 2>&1)",
+      "Bash(cp .env.example .env)",
+      "Bash(echo 'SUPABASE_URL=https://placeholder.supabase.co *)",
+      "Bash(timeout 8 node src/server.js)",
+      "Bash(node src/server.js)",
+      "Bash(curl -s http://localhost:3001/health)",
+      "Bash(kill %1)",
+      "Bash(curl -s http://localhost:3001/api/achievements)"
+    ]
+  }
+}

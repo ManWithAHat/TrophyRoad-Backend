@@ -1,0 +1,27 @@
+{
+  "name": "trophyroad-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TrophyRoad Backend API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.1",
+    "canvas": "^3.2.3",
+    "cors": "^2.8.6",
+    "cross-fetch": "^4.1.0",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "express-rate-limit": "^6.11.2",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "uuid": "^8.3.2",
+    "ws": "^8.21.0"
+  }
+}

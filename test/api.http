@@ -1,0 +1,223 @@
+# TrophyRoad API — REST Client test file
+# Install "REST Client" extension in VS Code (humao.rest-client)
+# Set your token and base URL below, then click "Send Request" above any block
+
+@baseUrl = http://localhost:3001
+@token = PASTE_YOUR_SUPABASE_ACCESS_TOKEN_HERE
+@achId = PASTE_ACHIEVEMENT_ID_HERE
+@mediaId = PASTE_MEDIA_ID_HERE
+@medalId = PASTE_MEDAL_ID_HERE
+@username = janedoe
+
+###
+# ─── Health ───────────────────────────────────────────────────
+
+GET {{baseUrl}}/health
+
+###
+# ─── Users ────────────────────────────────────────────────────
+
+# Get own profile
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{token}}
+
+###
+
+# Update own profile
+PUT {{baseUrl}}/api/users/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "display_name": "Jane Doe",
+  "bio": "Chasing goals every day",
+  "location": "London, UK",
+  "avatar_url": "https://example.com/avatar.jpg"
+}
+
+###
+
+# Get public profile by username
+GET {{baseUrl}}/api/users/{{username}}
+
+###
+# ─── Achievements ─────────────────────────────────────────────
+
+# List all achievements (no filter)
+GET {{baseUrl}}/api/achievements
+Authorization: Bearer {{token}}
+
+###
+
+# List active achievements
+GET {{baseUrl}}/api/achievements?status=active
+Authorization: Bearer {{token}}
+
+###
+
+# List completed achievements
+GET {{baseUrl}}/api/achievements?status=completed
+Authorization: Bearer {{token}}
+
+###
+
+# Create a fitness achievement
+POST {{baseUrl}}/api/achievements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Run a 5K",
+  "description": "Complete my first 5K race under 30 minutes",
+  "category": "fitness",
+  "target_date": "2025-06-01"
+}
+
+###
+
+# Create a learning achievement
+POST {{baseUrl}}/api/achievements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Finish a programming book",
+  "description": "Read and understand 'Clean Code' by Robert Martin",
+  "category": "learning",
+  "target_date": "2025-03-31"
+}
+
+###
+
+# Create a personal achievement
+POST {{baseUrl}}/api/achievements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Meditate daily for 30 days",
+  "description": "Build a consistent 10-minute daily meditation habit",
+  "category": "personal"
+}
+
+###
+
+# Get a single achievement (with media)
+GET {{baseUrl}}/api/achievements/{{achId}}
+Authorization: Bearer {{token}}
+
+###
+
+# Update an achievement
+PUT {{baseUrl}}/api/achievements/{{achId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Updated description — aiming for sub-28 minutes!",
+  "target_date": "2025-05-15"
+}
+
+###
+
+# Add Strava link to achievement
+POST {{baseUrl}}/api/achievements/{{achId}}/strava
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "strava_url": "https://www.strava.com/activities/12345678"
+}
+
+###
+
+# Complete achievement → triggers 3D medal generation
+# TIP: upload a photo first (see Media section) — it will appear on the medal face
+PATCH {{baseUrl}}/api/achievements/{{achId}}/complete
+Authorization: Bearer {{token}}
+
+###
+
+# Delete an achievement (also removes its media from storage)
+DELETE {{baseUrl}}/api/achievements/{{achId}}
+Authorization: Bearer {{token}}
+
+###
+# ─── Medals ───────────────────────────────────────────────────
+
+# Get all my medals
+GET {{baseUrl}}/api/medals
+Authorization: Bearer {{token}}
+
+###
+
+# Get a single medal (public)
+GET {{baseUrl}}/api/medals/{{medalId}}
+
+###
+
+# Get all medals for a user (public)
+GET {{baseUrl}}/api/users/{{username}}/medals
+
+###
+# ─── Media ────────────────────────────────────────────────────
+
+# Upload a photo and attach to an achievement
+# The most recently uploaded photo becomes the medal face when completing the achievement
+# NOTE: REST Client does not support multipart/form-data well.
+# Use curl instead:
+#
+# curl -X POST http://localhost:3001/api/media/upload \
+#   -H "Authorization: Bearer YOUR_TOKEN" \
+#   -F "file=@/path/to/photo.jpg" \
+#   -F "achievement_id=YOUR_ACH_ID" \
+#   -F "caption=Finish line!"
+#
+# Or use Postman: Body → form-data → file field named "file"
+
+###
+
+# Delete a media item (removes from DB and Supabase Storage)
+DELETE {{baseUrl}}/api/media/{{mediaId}}
+Authorization: Bearer {{token}}
+
+###
+# ─── Error Cases (for testing validation) ─────────────────────
+
+# Missing required field → 400
+POST {{baseUrl}}/api/achievements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "No title provided — should fail"
+}
+
+###
+
+# Invalid category → 400
+POST {{baseUrl}}/api/achievements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "category": "invalid_category"
+}
+
+###
+
+# No auth header → 401
+GET {{baseUrl}}/api/achievements
+
+###
+
+# Wrong token → 401
+GET {{baseUrl}}/api/achievements
+Authorization: Bearer totally_fake_token_here
+
+###
+
+# Complete already completed achievement → 409
+PATCH {{baseUrl}}/api/achievements/{{achId}}/complete
+Authorization: Bearer {{token}}
